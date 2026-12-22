@@ -35,6 +35,40 @@ plugins:
           Topic2: Sujet2 Traduit
 ```
 
+### Folder titles from Awesome Nav
+
+When [Awesome Nav](https://lukasgeiter.github.io/mkdocs-awesome-nav/) adds a
+folder to the navigation, use the section title it displays as the
+`nav_translations` key. The mapping is case-sensitive. For example, this
+`docs/.nav.yml` can produce a section titled `Gameplay`:
+
+```yaml
+nav:
+  - index.md
+  - gameplay
+```
+
+Enable both plugins and map `Gameplay` to `Jeu` in the French configuration:
+
+```yaml
+plugins:
+  - awesome-nav
+  - i18n:
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: fr
+          name: Français
+          build: true
+          nav_translations:
+            Gameplay: Jeu
+```
+
+If you set a custom title for the folder in `.nav.yml`, use that title in
+the mapping. The pages under the section still use their localized headings.
+
 ## Overriding the navigation per language
 
 This sub-option allows to override the whole `nav` configuration option of your `mkdocs.yml` per language. This allows to have a completely separate navigation per language!
